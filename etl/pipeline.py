@@ -1,5 +1,5 @@
 from pathlib import Path
-
+import os
 import numpy as np
 import pandas as pd
 import psycopg2
@@ -166,7 +166,14 @@ def build_player_features(players: pd.DataFrame) -> pd.DataFrame:
 
 
 def save_to_postgres(players: pd.DataFrame) -> None:
-    conn = psycopg2.connect(**DB_CONFIG)
+    database_url = os.getenv("DATABASE_URL")
+    if database_url:
+        print("Connecting to DATABASE_URL (cloud database)...")
+        conn = psycopg2.connect(database_url)
+    else:
+        print("Connecting to local DB_CONFIG...")
+        conn = psycopg2.connect(**DB_CONFIG)
+
     try:
         cur = conn.cursor()
         cur.execute("CREATE EXTENSION IF NOT EXISTS vector;")
