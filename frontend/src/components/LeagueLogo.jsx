@@ -14,7 +14,7 @@ export default function LeagueLogo({ name, size = 18, className = "" }) {
       loading="lazy"
       onError={() => setHasError(true)}
       className={`object-contain shrink-0 ${
-        name === "eng Premier League" ? "brightness-0 invert" : ""
+        name === "eng Premier League" ? "dark:brightness-0 dark:invert" : ""
       } ${className}`}
       style={{ width: size, height: size }}
     />
