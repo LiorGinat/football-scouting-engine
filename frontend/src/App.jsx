@@ -181,7 +181,6 @@ export default function App() {
 
   const [selectedPlayer, setSelectedPlayer] = useState(null);
   const [similarPlayers, setSimilarPlayers] = useState([]);
-  const [dataSource, setDataSource] = useState("");
   const [appliedFilters, setAppliedFilters] = useState(null);
   const [isLoadingSimilar, setIsLoadingSimilar] = useState(false);
   const [customColumns, setCustomColumns] = useState(readStoredCustomColumns);
@@ -927,7 +926,12 @@ export default function App() {
 
     try {
       const data = await searchPlayers(trimmed, 10);
-      setSearchResults(data.results || []);
+      const results = data.results || [];
+      if (results.length === 1) {
+        handleSelectPlayer(results[0]);
+      } else {
+        setSearchResults(results);
+      }
     } catch (error) {
       setSearchResults([]);
       setErrorMessage(error.message || "Failed to search players.");
@@ -975,7 +979,6 @@ export default function App() {
 
       setSelectedPlayer(data.target_player);
       setSimilarPlayers(data.similar_players || []);
-      setDataSource(data.source || "");
       setAppliedFilters(data.filters || null);
     } catch (error) {
       setErrorMessage(error.message || "Failed to fetch similar players.");
@@ -985,6 +988,8 @@ export default function App() {
   }
 
   function handleSelectPlayer(player) {
+    setSearchResults([]);
+
     if (!scatterHighlightWasEdited[0]) {
       setScatterHighlightedPlayers((current) =>
         current.map((name, index) =>
@@ -1195,19 +1200,20 @@ export default function App() {
 
             <ErrorBanner message={errorMessage} />
 
-            <SearchResults
-              results={searchResults}
-              selectedPlayerId={selectedPlayer?.id}
-              hasSearched={hasSearched}
-              isSearching={isSearching}
-              onSelectPlayer={handleSelectPlayer}
-            />
+            {searchResults.length > 1 && (
+              <SearchResults
+                results={searchResults}
+                selectedPlayerId={selectedPlayer?.id}
+                hasSearched={hasSearched}
+                isSearching={isSearching}
+                onSelectPlayer={handleSelectPlayer}
+              />
+            )}
 
             {selectedPlayer && (
               <div className="space-y-6">
                 <PlayerSummaryCard
                   player={selectedPlayer}
-                  dataSource={dataSource}
                   isLoadingStats={
                     isLoadingSimilar && selectedPlayer.gls_p90 === undefined
                   }

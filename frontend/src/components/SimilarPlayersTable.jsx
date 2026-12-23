@@ -1,5 +1,6 @@
 import { formatNumber, formatStatDelta } from "../utils/format";
 import MetricInfo from "../utils/MetricInfo";
+import PositionBadges from "./PositionBadges";
 
 const DELTA_COLORS = {
   dark: {
@@ -167,9 +168,9 @@ export default function SimilarPlayersTable({
       <table className="w-full table-fixed border-collapse text-left text-sm">
         <colgroup>
           <col className="w-[3.5rem]" />
-          <col className="w-[9rem]" />
+          <col className="w-[14rem]" />
           <col className="w-[4.5rem]" />
-          <col className="w-[9rem]" />
+          <col className="w-auto" />
           <col className="w-[3.5rem]" />
           <col className="w-[4rem]" />
           {columns.map((column) => (
@@ -184,8 +185,8 @@ export default function SimilarPlayersTable({
               #
             </th>
             <th className="whitespace-nowrap px-4 py-3 font-medium">Player</th>
-            <th className="whitespace-nowrap px-4 py-3 font-medium">Pos</th>
-            <th className="whitespace-nowrap px-4 py-3 font-medium">Squad</th>
+            <th className="whitespace-nowrap px-3 py-3 font-medium">Pos</th>
+            <th className="whitespace-nowrap px-3 py-3 font-medium">Squad</th>
             <th className="whitespace-nowrap px-4 py-3 font-medium">Age</th>
             <th className="whitespace-nowrap px-4 py-3 font-medium">90s</th>
             {columns.map((col, index) => (
@@ -231,7 +232,10 @@ export default function SimilarPlayersTable({
               </td>
               <td className="whitespace-nowrap px-4 py-3 font-semibold text-slate-900 dark:text-slate-100">
                 <span className="inline-flex max-w-full items-center gap-2">
-                  <span className="min-w-0 truncate" title={targetPlayer.player_name}>
+                  <span
+                    className="whitespace-nowrap"
+                    title={targetPlayer.player_name}
+                  >
                     {targetPlayer.player_name}
                   </span>
                   <span
@@ -253,11 +257,17 @@ export default function SimilarPlayersTable({
                   </span>
                 </span>
               </td>
-              <td className="whitespace-nowrap px-4 py-3 font-medium text-emerald-700 dark:text-emerald-400">
-                {targetPlayer.position}
+              <td className="whitespace-nowrap px-3 py-3">
+                <PositionBadges
+                  positions={targetPlayer.position || targetPlayer.primary_pos}
+                  stacked
+                />
               </td>
-              <td className="whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-300">
-                <span className="block truncate" title={targetPlayer.squad}>
+                <td className="whitespace-nowrap px-3 py-3 text-slate-700 dark:text-slate-300">
+                <span
+                  className="block max-w-[8rem] truncate whitespace-nowrap"
+                  title={targetPlayer.squad}
+                >
                   {targetPlayer.squad}
                 </span>
               </td>
@@ -318,15 +328,24 @@ export default function SimilarPlayersTable({
                   {index + 1}
                 </td>
                 <td className="whitespace-nowrap px-4 py-3 font-semibold text-slate-900 dark:text-slate-100">
-                  <span className="block truncate" title={player.player_name}>
+                  <span
+                    className="block whitespace-nowrap"
+                    title={player.player_name}
+                  >
                     {player.player_name}
                   </span>
                 </td>
-                <td className="whitespace-nowrap px-4 py-3 font-medium text-emerald-700 dark:text-emerald-400">
-                  {player.position}
+                <td className="whitespace-nowrap px-3 py-3">
+                  <PositionBadges
+                    positions={player.position || player.primary_pos}
+                    stacked
+                  />
                 </td>
-                <td className="whitespace-nowrap px-4 py-3 text-slate-700 dark:text-slate-300">
-                  <span className="block truncate" title={player.squad}>
+                  <td className="whitespace-nowrap px-3 py-3 text-slate-700 dark:text-slate-300">
+                  <span
+                    className="block max-w-[8rem] truncate whitespace-nowrap"
+                    title={player.squad}
+                  >
                     {player.squad}
                   </span>
                 </td>

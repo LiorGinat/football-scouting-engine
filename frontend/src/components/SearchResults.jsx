@@ -1,5 +1,7 @@
 import { formatNumber } from "../utils/format.js";
-
+import LeagueLogo from "./LeagueLogo";
+import PositionBadges from "./PositionBadges";
+import TeamLogo from "./TeamLogo";
 export default function SearchResults({
   results,
   selectedPlayerId,
@@ -44,15 +46,19 @@ export default function SearchResults({
                   <span className="font-semibold text-slate-900 dark:text-white">
                     {player.player_name}
                   </span>
-                  <span className="rounded bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-slate-800 dark:text-emerald-400">
-                    {player.position}
-                  </span>
+                  <PositionBadges
+                    positions={player.position || player.primary_pos}
+                  />
                 </div>
-                <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">
-                  {player.squad}
-                </p>
+                <div className="mt-1 flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
+                  <TeamLogo name={player.squad} size={20} />
+                  <span>{player.squad}</span>
+                </div>
                 <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600 dark:text-slate-400">
-                  <span>{player.comp}</span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <LeagueLogo name={player.comp} size={18} />
+                    <span>{player.comp}</span>
+                  </span>
                   <span>Age: {player.age}</span>
                   <span>90s: {formatNumber(player.total_90s, 1)}</span>
                   <span>ID: {player.id}</span>

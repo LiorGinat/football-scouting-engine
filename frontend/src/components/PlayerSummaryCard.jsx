@@ -1,13 +1,16 @@
 import { POSITION_STAT_CARDS } from "../constants/scouting.js";
 import { formatNumber } from "../utils/format.js";
+import PositionBadges from "./PositionBadges";
+import LeagueLogo from "./LeagueLogo";
+import TeamLogo from "./TeamLogo";
 
 export default function PlayerSummaryCard({
   player,
-  dataSource,
   isLoadingStats,
 }) {
-  const primaryPosition =
-    player.primary_pos || player.position?.split(",")[0];
+  const primaryPosition = (player.primary_pos || player.position || "")
+    .split(",")[0]
+    .trim();
   const statCards =
     POSITION_STAT_CARDS[primaryPosition] || POSITION_STAT_CARDS.MF;
 
@@ -19,28 +22,23 @@ export default function PlayerSummaryCard({
             <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
               {player.player_name}
             </h2>
-            <span className="rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">
-              {player.position}
+            <PositionBadges positions={player.position || player.primary_pos} />
+          </div>
+          <div className="mt-1 flex flex-wrap items-center gap-x-1.5 text-sm text-slate-600 dark:text-slate-300">
+            <span>{player.squad}</span>
+            <span aria-hidden="true">·</span>
+            <span>{player.comp}</span>
+            <span>
+              · Age {formatNumber(player.age, 0)} ·{" "}
+              {formatNumber(player.total_90s, 1)} full 90s
             </span>
           </div>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-            {player.squad} &middot; {player.comp} &middot; Age{" "}
-            {formatNumber(player.age, 0)} &middot;{" "}
-            {formatNumber(player.total_90s, 1)} full 90s
-          </p>
         </div>
 
-        {dataSource && (
-          <span
-            className={`rounded-full px-3 py-1 text-xs font-medium ${
-              dataSource === "redis_cache"
-                ? "bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300"
-                : "bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300"
-            }`}
-          >
-            Source: {dataSource}
-          </span>
-        )}
+        <div className="flex items-center gap-3">
+          <LeagueLogo name={player.comp} size={40} />
+          <TeamLogo name={player.squad} size={48} />
+        </div>
       </div>
 
       <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5">

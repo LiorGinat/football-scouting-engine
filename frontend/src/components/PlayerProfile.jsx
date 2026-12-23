@@ -2,6 +2,9 @@ import { useEffect, useRef } from "react";
 import { TABLE_METRIC_GROUPS } from "../constants/scouting";
 import { formatNumber, formatStatDelta } from "../utils/format";
 import MetricInfo from "../utils/MetricInfo";
+import LeagueLogo from "./LeagueLogo";
+import PositionBadges from "./PositionBadges";
+import TeamLogo from "./TeamLogo";
 
 function getNumericValue(value) {
   if (value === null || value === undefined || value === "") {
@@ -198,8 +201,9 @@ export default function PlayerProfile({
   onProfileSearchKeyDown,
 }) {
   const primaryPosition = profileData
-    ? profileData.primary_position ||
-      profileData.position?.split(",")[0]?.trim() ||
+    ? (profileData.primary_position || profileData.position || "")
+        .split(",")[0]
+        .trim() ||
       "-"
     : "-";
 
@@ -240,15 +244,27 @@ export default function PlayerProfile({
                   <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
                     {profileData.name}
                   </h2>
-                  <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                    {primaryPosition}
-                  </span>
+                  <PositionBadges
+                    positions={
+                      profileData.position ||
+                      profileData.primary_position ||
+                      primaryPosition
+                    }
+                  />
                 </div>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                  {[profileData.squad, profileData.league]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </p>
+                <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+                  <span className="inline-flex items-center gap-1.5">
+                    <TeamLogo name={profileData.squad} size={24} />
+                    <span>{profileData.squad}</span>
+                  </span>
+                  {profileData.league && (
+                    <span className="inline-flex items-center gap-1.5">
+                      {profileData.squad && <span aria-hidden="true">·</span>}
+                      <LeagueLogo name={profileData.league} size={18} />
+                      <span>{profileData.league}</span>
+                    </span>
+                  )}
+                </div>
                 <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                   Age {formatNumber(profileData.age, 0)} · 90s{" "}
                   {formatNumber(profileData.n90s, 1)}

@@ -2,6 +2,9 @@ import { useEffect, useRef } from "react";
 import { COMPARE_METRIC_GROUPS } from "../constants/scouting";
 import { formatNumber } from "../utils/format";
 import MetricInfo from "../utils/MetricInfo";
+import LeagueLogo from "./LeagueLogo";
+import PositionBadges from "./PositionBadges";
+import TeamLogo from "./TeamLogo";
 
 function getNumericValue(value) {
   if (value === null || value === undefined || value === "") {
@@ -123,15 +126,13 @@ function PlayerSelector({
 
 function PlayerSummary({ player, side }) {
   const isPlayerA = side === "a";
+  const leagueName = player.comp || player.league;
   const accentClasses = isPlayerA
     ? "border-emerald-200 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/40"
     : "border-sky-200 bg-sky-50 dark:border-sky-900 dark:bg-sky-950/40";
   const labelClasses = isPlayerA
     ? "text-emerald-700 dark:text-emerald-300"
     : "text-sky-700 dark:text-sky-300";
-  const position =
-    player.primary_pos || player.position?.split(",")[0] || "-";
-
   return (
     <div className={`rounded-xl border p-3 ${accentClasses}`}>
       <p className={`text-xs font-bold uppercase tracking-wide ${labelClasses}`}>
@@ -140,9 +141,19 @@ function PlayerSummary({ player, side }) {
       <h3 className="mt-1 text-lg font-semibold text-slate-900 dark:text-slate-100">
         {player.player_name}
       </h3>
-      <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-        {[position, player.squad].filter(Boolean).join(" · ")}
-      </p>
+      <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+        <PositionBadges positions={player.position || player.primary_pos} />
+        <span className="inline-flex items-center gap-1.5">
+          <TeamLogo name={player.squad} size={24} />
+          <span>{player.squad}</span>
+        </span>
+        {leagueName && (
+          <span className="inline-flex items-center gap-1.5">
+            <LeagueLogo name={leagueName} size={18} />
+            <span>{leagueName}</span>
+          </span>
+        )}
+      </div>
       <dl className="mt-2 flex flex-wrap items-center gap-x-2 text-xs">
         <div className="flex items-center gap-1">
           <dt className="text-slate-500 dark:text-slate-400">Age</dt>
