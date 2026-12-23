@@ -2,6 +2,8 @@
 
 A full-stack football scouting and player similarity platform covering Europe's top 5 leagues (2024–2025 season). Uses vector similarity search across per-90 statistics to surface stylistically similar players.
 
+You can try this project in two ways: directly in the browser via the **Live Demo** below, or by running it **locally** on your machine (see [Getting Started](#getting-started-run-locally)).
+
 **Live Demo:** [football-scouting-engine.vercel.app](https://football-scouting-engine.vercel.app/)
 
 > **Live Demo Note:** The deployed version runs on a free-tier cloud instance. The first request after a period of inactivity may take ~20–40 seconds due to a cold start; subsequent queries are fast.
@@ -21,7 +23,7 @@ A full-stack football scouting and player similarity platform covering Europe's 
 - **Frontend:** React, Vite, Tailwind CSS
 - **Assets:** Python scripts using ESPN API/CDN for club and league logos (`fetch_logos.py`, `fetch_league_logos.py`)
 
-## Getting Started
+## Getting Started (Run Locally)
 
 ### Prerequisites
 
