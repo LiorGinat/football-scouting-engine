@@ -1,4 +1,4 @@
-$Root = "C:\Users\liorg\Desktop\football-scouting-engine"
+$Root = $PSScriptRoot
 
 # 1. Start DB and Redis in Docker
 Set-Location $Root
